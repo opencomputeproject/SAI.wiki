@@ -29,12 +29,11 @@ The original SAI specification lacks a number of important details, describing b
 The SAI API **must** prevent this from happening, by not allowing ports, for which a port-based interface is created, from being members of a VLAN and participating in L2 switching. Similarly, port-based interface cannot be created on a port that is currently a member of a VLAN.
 
 If a port-based router interface is created on a port, that port can only accept untagged packets. 
-    - Default VLAN can (and should) still be set on a port. 
-    - MSFT to think about priority-tagged packets case (they might be still allowed)
-    - MSFT to think about which packets are acceptable and consult
-      with other participants
-    - The router can only process IPv4 and IPv6 packets and must drop all others
-    - Any other ingress packet of interest to L3 stack, e.g. ARP, **must** be trapped before it reaches the router
+- Default VLAN can (and should) still be set on a port. 
+- MSFT to think about priority-tagged packets case (they might be still allowed)
+- MSFT to think about which packets are acceptable and consult with other participants
+- The router can only process IPv4 and IPv6 packets and must drop all others
+- Any other ingress packet of interest to L3 stack, e.g. ARP, **must** be trapped before it reaches the router
 
 2.  Ingress functionality:
 
