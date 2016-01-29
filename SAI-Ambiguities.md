@@ -1,30 +1,28 @@
-########## <span id="anchor-29"></span>Ambiguities to resolve
+# Introduction
 
-########## <span id="anchor-30"></span>Parsing and packet validation
+The original SAI specification lacks a number of important details, describing both the expected behavior of the dataplane and the expected behavior of the API itself. While trying to implement a formal dataplane model of SAI, we came up with a number of questions and this page contains the current interpretations, derived in the discussions with SAI authors (Microsoft).
 
--   No specific definition of VLAN tag. We assume TPID 0x8100, but it is
-    not specified anywhere
+# Parsing and packet validation
 
-    -   Yes, 0x8100 is the hardcoded value
--   Are priority-tagged packets “tagged” or “untagged” for the purposes
-    of DROP\_TAGGED/DROP\_UNTAGGED
+## How does the switch determine if packet contains a VLAN tag?
 
-    -   MSFT to think about it
--   Are there any additional packet verification rules? For example, how
-    should the following packets be treated:
+-   The assumption is that the dataplane automatically recognizes the standard value of 0x8100 as TPID. This is the one and only value -- all others (e.g. 0x9100, 0x88a8) are not recognized.
 
-    -   Ethernet packets with MACSA\[40\]==1 (multicast source address).
-    -   Ethernet packets with MACSA==00:00:00:00:00:00
-    -   Ethernet packets with MACDA==00:00:00:00:00:00
-    -   Ethernet packets with MACSA == MACDA
+##  Are priority-tagged packets “tagged” or “untagged” for the purposes of DROP\_TAGGED/DROP\_UNTAGGED?
 
-        i.  Treat per IEEE specs (i.e. drop packets)
-    -   Ethernet packets with LLC/SNAP encapsulation (esp.
-        with ProtocolID=0x0800)
+-   MSFT to think about it
 
-        i.  Do not allow for now
+##  Are there any additional packet verification rules?
 
-########## <span id="anchor-31"></span>Router Interfaces
+- Yes, the packets are subject to the standard IEEE checks and must be dropped if one of them fails:
+    -   Ethernet packets with MACSA\[40\]==1 (multicast source address) are not allowed
+    -   Ethernet packets with MACSA==00:00:00:00:00:00 are not allowed
+    -   Ethernet packets with MACDA==00:00:00:00:00:00 are not allowed
+    -   Ethernet packets with MACSA == MACDA are not allowed
+
+- For processing beyond L2, SAI switch witch only accepts packets with EthernetII encapsulation. Ethernet packets with LLC/SNAP encapsulation (e.g IP packets with ProtocolID=0x0800) are not recognized as such and processed as regular L2 packets. This might be changed later.
+
+# Router Interfaces
 
 1.  The order of precedence between port-based and VLAN-based router
     interfaces is not specified
