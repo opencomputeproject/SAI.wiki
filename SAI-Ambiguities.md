@@ -42,28 +42,13 @@ If a port-based router interface is created on a port, that port can only accept
 ### What packets are acceptable on a VLAN for which a VLAN-based Router Interface has been created?
 - Creation of a VLAN-based router interface should not affect L2 switching functionality. All non-L3 packets (that are not trapped) should go through normal L2 switching process
 
-2.  Ingress functionality:
+### If neither SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS, nor SAI\_SWITCH\_ATTR\_SRC\_MAC\_ADDRESS are set, does it mean that ALL packets ingressing on a given port/VLAN will go to L3 processing, or none?
+-  SAI Implementation **must** ensure that SAI\_SWITCH\_ATTR\_SRC\_MAC\_ADDRESS is always set. Otherwise, routing cannot be enabled.
 
-    -   Which packets are subject to routing functionality: just IPv4
-        and IPv6? What about ARP?
-
-        -   See above
-    -    If neither SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS, nor
-        SAI\_SWITCH\_ATTR\_SRC\_MAC\_ADDRESS are set, does it mean that
-        ALL packets ingressing on a given port/VLAN will go to L3
-        processing, or none?
-
-        -   SRC\_MAC\_ADDRESS must always be set (at least for
-            the switch)
-        -   It’s OK to create many router interfaces with different
-            SRC\_MAC\_ADDRESS
-    -   While the attribute name is SRC\_MAC\_ADDRESS, doesn’t it mean
-        that packets with the given Destination MAC address need to
-        match? It probably should have been called MAC\_ADDRESS
-        (without SRC)
-
-        -   MSFT: Think about separating into Ingress and Egress Routing
-            Interfaces
+### Is it OK to create many router interfaces (on the same port or VLAN) with different values of SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS?
+- Yes. This is allowed. 
+**Note:**While the attribute name is SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS, the router interface will be chosen when the packet's **Destination** MAC address is equal to SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS (or SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS). This might be a little confusing.
+-   MSFT will think about separating the functionality into Ingress and Egress Routing Interfaces
 
 3.  It is not clear what kind of MAC addresses are allowed for
     SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS
