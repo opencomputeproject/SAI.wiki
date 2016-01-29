@@ -24,21 +24,17 @@ The original SAI specification lacks a number of important details, describing b
 
 # Router Interfaces
 
-1.  The order of precedence between port-based and VLAN-based router
-    interfaces is not specified
+## What is the order of precedence between port-based and VLAN-based router interfaces?
 
-    -   API implementation is responsible for the correct programming
-        even if the data plane allows more flexibility
-    -   If a port-based router interface is created, that port cannot
-        accept tagged packets. This port cannot be added to a VLAN, the
-        default VLAN can be set on a port...
+The SAI API **must** prevent this from happening, by not allowing ports, for which a port-based interface is created, from being members of a VLAN and participating in L2 switching. Similarly, port-based interface cannot be created on a port that is currently a member of a VLAN.
 
-        -   MSFT to think about: priority-tagged packets case
-        -   MSFT to think about which packets are acceptable and consult
-            with other participants. The router can only process IPv4
-            and IPv6 packets. If any other packet manages to get in, it
-            must be dropped. If you don’t want that to happen, then it
-            should be trapped before the router.
+If a port-based router interface is created on a port, that port can only accept untagged packets. 
+    - Default VLAN can (and should) still be set on a port. 
+    - MSFT to think about priority-tagged packets case (they might be still allowed)
+    - MSFT to think about which packets are acceptable and consult
+      with other participants
+    - The router can only process IPv4 and IPv6 packets and must drop all others
+    - Any other ingress packet of interest to L3 stack, e.g. ARP, **must** be trapped before it reaches the router
 
 2.  Ingress functionality:
 
