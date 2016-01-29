@@ -31,9 +31,16 @@ The SAI API **must** prevent this from happening, by not allowing ports, for whi
 If a port-based router interface is created on a port, that port can only accept untagged packets. 
 - Default VLAN can (and should) still be set on a port. 
 - MSFT to think about priority-tagged packets case (they might be still allowed)
+
+## Ingress Functionality
+
+### What packets are acceptable on a port for which a port-based Router Interface has been created?
 - MSFT to think about which packets are acceptable and consult with other participants
-- The router can only process IPv4 and IPv6 packets and must drop all others
-- Any other ingress packet of interest to L3 stack, e.g. ARP, **must** be trapped before it reaches the router
+    - The router can only process IPv4 and IPv6 packets and must drop all others
+    - Any other ingress packet of interest to L3 stack, e.g. ARP, **must** be trapped before it reaches the router
+
+### What packets are acceptable on a VLAN for which a VLAN-based Router Interface has been created?
+- Creation of a VLAN-based router interface should not affect L2 switching functionality. All non-L3 packets (that are not trapped) should go through normal L2 switching process
 
 2.  Ingress functionality:
 
