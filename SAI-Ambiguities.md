@@ -89,23 +89,27 @@ If a port-based router interface is created on a port, that port can only accept
 
 # Neighbors
 
-It sounds like the neighbor table can be used as a host route table
-unless SAI\_NEIGHBOR\_ATTR\_NO\_HOST\_ROUTE is set to true. What’s the
-priority between that entry and an entry in the routing table? Also,
-lookup in the neighbor table is done using (IP, router\_interface\_ID),
-not (IP, vr\_id).
+## Can the Neighbor Table serve as a Host Route Table?
+The confusion comes from the description of the attribute SAI\_NEIGHBOR\_ATTR\_NO\_HOST\_ROUTE:
 
--   MSFT to think about it. My proposal: If
-    SAI\_NEIGHBOR\_ATTR\_NO\_HOST\_ROUTE if FALSE, that means that an
-    entry is automatically added to the route table, just as
-    a convenience.
+> Neighbor not to be programmed as a host route entry in ASIC and to be only used to setup next-hop purpose. Typical use-case is to set this true for neighbor with IPv6 link-local addresses. 
 
-########## <span id="anchor-35"></span>LAGs
+Since the default value for SAI\_NEIGHBOR\_ATTR\_NO\_HOST\_ROUTE is FALSE, the question is "What does it mean?" 
 
-1.  it is not clear where lag\_id can be used. The spec is vague. For
-    example, can a router interface be created for a LAG? If yes, what’s
-    the VLAN ID of the egress packet? Depends on a port?
+- MSFT should define the behavior
+   - Looking up in both Neighbor table and Route table creates a number of other problems
+       a. In case of a Route Table hit, the Neighbor table will have to be looked up again, which is very difficult to do on most hardware implementations
+      b. Entries in the Neighbor table are looked up using Router Interface ID, whereas entries in the Route Table are looked up using Virtual Router Interface ID, therefore creating a major inconsistency
+   - Adding an entry into the routing table and into the Nexthop table as a convenience looks more plausible. We just need to add some details, in terms of how the route and nexthop attributes are defined
 
+# LAGs
+
+## Where lag_id can be used?
+
+The current proposal is fairly vague on details. For example:
+
+- Can a router interface be created for a LAG?
+- Which port properties are defined for a LAG?
     -   MSFT to clarify
 
 2.  Is it OK to add the same port to to a LAG multiple times?
