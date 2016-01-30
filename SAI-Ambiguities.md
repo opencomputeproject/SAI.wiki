@@ -112,27 +112,33 @@ The current proposal is fairly vague on details. For example:
 - Which port properties are defined for a LAG?
     -   MSFT to clarify
 
-2.  Is it OK to add the same port to to a LAG multiple times?
+## Is it OK to add the same port to to a LAG multiple times?
 
-    -   No
+No, a port can **not** be added to a LAG more than once. If the program attempts to do that, the API must return SAI\_STATUS\_ITEM\_ALREADY\_EXISTS
+ 
+## Is it OK for a port to be added to multiple LAGs?
 
-3.  Is it OK for a port to be added to multiple LAGs? How ingress LAG is
-    resolved?
+No, a port can **not** be a member of more than one LAG. If the program attempts to do that, the API must return SAI\_STATUS\_OBJECT\_IN\_USE
 
-    -   No
+## Are port-based router interfaces looked up using the ingress port or ingress LAG?
 
-4.  Are port-based router interfaces looked up using the ingress port or
-    ingress LAG?
+Router interfaces can be created on a LAG and will be looked up based on the ingress LAG.
 
-    -   Yes
+## Are ports, members of a LAG also have port-based Router Interfaces attached to them
 
-########## <span id="anchor-36"></span>SAI Status Codes
+- MSFT to define behavior
+   - Proposal: No, this is not allowed
 
-1.  SAI\_STATUS\_INVALID\_VLAN\_ID does it mean that the VLAN hasn’t
-    been created or that VLAN ID is simply out of 0..4095 (or is it
-    0..4094, 1..4095, 1..4094?) range?
+# SAI Status Codes
 
-    -   MSFT to think about it
+## What does SAI\_STATUS\_INVALID\_VLAN\_ID status code mean?
+
+There are two main options:
+1. Corresponding VLAN hasn’t been created
+2. VLAN ID is simply out of range. In that case, a number of possibilities exist:
+   - Is the lowest allowable value 0 or 1?
+   - Is the highest allowable value 4094 or 4095?
+-   MSFT to think about it
 
 ########## <span id="anchor-37"></span>STP
 
