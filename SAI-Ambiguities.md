@@ -47,74 +47,47 @@ If a port-based router interface is created on a port, that port can only accept
 
 ### Is it OK to create many router interfaces (on the same port or VLAN) with different values of SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS?
 - Yes. This is allowed. 
-**Note:**While the attribute name is SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS, the router interface will be chosen when the packet's **Destination** MAC address is equal to SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS (or SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS). This might be a little confusing.
+
+**Note:** While the attribute name is SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS, the router interface will be chosen when the packet's _**Destination**_ MAC address is equal to SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS (or SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS). This might be a little confusing.
+
 -   MSFT will think about separating the functionality into Ingress and Egress Routing Interfaces
 
-3.  It is not clear what kind of MAC addresses are allowed for
-    SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS
-    and SAI\_SWITCH\_ATTR\_SRC\_MAC\_ADDRESS. Are multicast addresses
-    allowed, for example? How about broadcast or all-zeroes?
+### What kind of MAC addresses are allowed for SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRES and SAI\_SWITCH\_ATTR\_SRC\_MAC\_ADDRESS?
+- Currently only unicast addresses are allowed.
 
-    -   For now use Unicast MAC addresses
+### Is SAI\_ROUTER\_INTERFACE\_ATTR\_MTU an ingress or egress parameter?
+- The same value must be used for both ingress and egress checks.
 
-4.  Is SAI\_ROUTER\_INTERFACE\_ATTR\_MTU an ingress or egress parameter
-    (or both)?
+## Egress Functionality
 
-    -   Both
+### What information do Router Interfaces provide on the egress, when they are used in the neighbor objects?
+- Port-based Router Interfaces provide new Source MAC Address and Egress Port. Packets, egressing through these interface **must not** go through FDB lookup
+- VLAN-based Router Interfaces provide new Source MAC address and VLAN ID for the egress packets
 
-1.  Router interfaces are also used in the neighbor objects. However, it
-    is not explicitly specified what happens. Do they always set
-    MACSA=RouterMac and the new VLAN ID?
+## Miscellaneous
 
-    -   For port-based interfaces VLAN\_ID is irrelevant (see below)
+### Should the VLAN, specified as SAI\_ROUTER\_INTERFACE\_ATTR\_VLAN\_ID exist?
+- Yes, it must exist at the time of Router Interface creation and cannot be removed without removing the router interface first. Attempts to remove a VLAN, for which a router interface exists should return SAI\_STATUS\_OBJECT\_IN\_USE error code. This rule generally follows the principle of SAI enforcing the configuration database consistency. 
 
-2.   What about port-based Router Interfaces? What do they provide? Just
-    MACSA or VLAN\_ID which is the default on a port?
+### Should the Virtual Router, specified as SAI\_ROUTER\_INTERFACE\_ATTR\_VIRTUAL\_ROUTER\_ID exist?
+- Yes, it must exist at the time of Router Interface creation and cannot be removed without removing the router interface first. Attempts to remove a Virtual Router, referred to by a router interface, should return SAI\_STATUS\_OBJECT\_IN\_USE error code. This rule generally follows the principle of SAI enforcing the configuration database consistency. 
 
-    -   Port-based router interfaces provide both MAC SA and the
-        egress port.
+# Virtual Routers
 
-3.  Should the VLAN, specified as SAI\_ROUTER\_INTERFACE\_ATTR\_VLAN\_ID
-    exist? What if it is removed after the interface has been created
-    (SAI\_STATUS\_OBJECT\_IN\_USE)?
+## Which Admin state has precedence, virtual router or router interface?
+- Both virtual router and router interface must be administratively "Up" in order for routing to work
 
-    -   SAI must enforce consistency
+# Routes & NextHops
 
-4.  Same thing for SAI\_ROUTER\_INTERFACE\_ATTR\_VIRTUAL\_ROUTER\_ID?
-    What if the virtual router is removed
-    (SAI\_STATUS\_OBJECT\_IN\_USE)?
+## Theory of Operation
+1.  All IP lookups (including host lookups with /32 and /128 prefixes) happen in the Route Table. Route Table maps the tuple {Virtual Router ID, Destination IP Address, Mask} to the Nexthop ID
+2.  Nexthop ID resolves into {IP address, Router interface}
+3.  {IP address, Router Interface} is then looked up in the neighbor table, which provides new Destination MAC Address
+4.  For Port-based Router Interfaces, the packet is sent out of the port, associated with the Router Interface
+5.  For VLAN-Based Router Interfaces, Destination MAC Addres is looked up in FDB, using the VLAN, associated with the Router Interface.
+6.  No URPF checks are currently performed
 
-    -   SAI Enforces consistency
-
-########## <span id="anchor-32"></span>Virtual Routers
-
-1.  Which Admin state has precedence, virtual router or router interface
-    admin state?
-
-    -   It’s an AND
-
-2.  Is SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS ignored if you
-    have a virtual router without
-    SAI\_ROUTER\_INTERFACE\_ATTR\_SRC\_MAC\_ADDRESS attribute?
-
-    -   Correct
-
-########## <span id="anchor-33"></span>Routes & NextHops
-
-1.  Route maps (vr\_id, destination (IP prefix)) to the nexthop ID
-2.  Nexthop Id resolves into (IP address, router interface)
-3.  (IP address, router interface) is looked up in the neighbor table,
-    gives us MAC DA.
-4.  MAC DA is looked up in FDB. Where does vlan\_id come from? Probably
-    router interface, but what if it is port-based?
-
-    -   FDB is looked up only for VLAN-based Router Interfaces
-
-5.  No words about URPF checks
-
-    -   Not yet defined
-
-########## <span id="anchor-34"></span>Neighbors
+# Neighbors
 
 It sounds like the neighbor table can be used as a host route table
 unless SAI\_NEIGHBOR\_ATTR\_NO\_HOST\_ROUTE is set to true. What’s the
@@ -175,4 +148,3 @@ not (IP, vr\_id).
     “Priority 0” highest or lowest?
 
     a.  Priority 0 is lowest
-
