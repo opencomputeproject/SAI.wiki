@@ -134,27 +134,25 @@ Router interfaces can be created on a LAG and will be looked up based on the ing
 ## What does SAI\_STATUS\_INVALID\_VLAN\_ID status code mean?
 
 There are two main options:
+
 1. Corresponding VLAN hasn’t been created
 2. VLAN ID is simply out of range. In that case, a number of possibilities exist:
    - Is the lowest allowable value 0 or 1?
    - Is the highest allowable value 4094 or 4095?
+
 -   MSFT to think about it
 
-########## <span id="anchor-37"></span>STP
+# STP
 
-1.  How exactly LEARNING, FORWARDING and BLOCKING states are defined
-    (since there is no BPDU definition around)?
+## How exactly LEARNING, FORWARDING and BLOCKING states are defined?
 
-    -   MSFT to think about it. 01:80:C2:xx:xx:xx ? Something else?
-    -   Make sense to add DISABLED state
+The problem is that typically these states are defined by specifying device behavior for "normal" versus BPDU packets. This requires SAI to adopt a formal definition of BPDU, which it currently lacks.
 
-2.  What happens if a VLAN is added to multiple STP VLAN Lists?
+-   MSFT to think about it. 01:80:C2:xx:xx:xx ? Something else (01:00:0C:CC:CC:CD)?
+-   Make sense to add DISABLED state (both BPDUs and normal packets are dropped)
 
-    -   STP group is a VLAN property
+# ACL
 
-########## <span id="anchor-38"></span>ACL
+## What’s the semantics of SAI\_ACL\_TABLE\_ATTR\_PRIORITY? 
 
-1.  What’s the semantics of SAI\_ACL\_TABLE\_ATTR\_PRIORITY? Is
-    “Priority 0” highest or lowest?
-
-    a.  Priority 0 is lowest
+Priority 0 is lowest
