@@ -156,3 +156,15 @@ The problem is that typically these states are defined by specifying device beha
 ## What’s the semantics of SAI\_ACL\_TABLE\_ATTR\_PRIORITY? 
 
 Priority 0 is lowest
+
+# Host Interface
+
+## What is the semantics of sai_create_hostif?
+
+Is sai_create_hostif() simply responsible of associating the *existing* network interface (as represented by SAI_HOSTIF_ATTR_NAME) with a given port or router interface or is it also responsible for creating this interface in the first place?
+
+## What is the semantics of the router interface-based host interface?
+
+The specification is not clear on what exactly happens when the packet is sent to a netdev, associated with a router interface. While for the port-based netdevs, the expectation is that the packet will be sent out of a corresponding port, it is not obvious what will happen in case of RIF-based netdev (or even what kinds of packets will be accepted for Tx in the fist place).
+
+
