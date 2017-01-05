@@ -52,12 +52,12 @@
 |                | set_trap_attribute                    |
 |                | set_trap_group_attribute              |
 |                | set_user_defined_trap_attribute       |
-| L2Multicast    | create_l2mc_entry                     |
+| L2MC           | create_l2mc_entry                     |
 |                | remove_l2mc_entry                     |
 |                | set_l2mc_entry_attribute              |
 |                | remove_l2mc_entry                     |
 |                | get_l2mc_entry_attribute              |
-| L2MCGroup      | create_l2mc_group                     |
+|                | create_l2mc_group                     |
 |                | remove_l2mc_group                     |
 |                | set_l2mc_group_attribute              |
 |                | get_l2mc_group_attribute              |
@@ -65,6 +65,10 @@
 |                | remove_l2mc_group_member              |
 |                | set_l2mc_group_member_attribute       |
 |                | get_l2mc_group_member_attribute       |
+|                | create_mcast_fdb_entry                |
+|                | remove_mcast_fdb_entry                |
+|                | set_mcast_fdb_entry_attribute         |
+|                | get_mcast_fdb_entry_attribute         |
 | Lag            | create_lag                            |
 |                | create_lag_member                     |
 |                | get_lag_attribute                     |
