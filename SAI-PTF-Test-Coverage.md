@@ -1,12 +1,13 @@
 | SAI Module     | NO. of PTF tests available on Github | New PTF tests planned | Owner | Target Date | Remarks |
 |----------------|--------------------------------------|-----------------------|-------|-------------|---------|
-| ACL            | 5                                    |                       | Cavium|             |         |
+| ACL            |         5                            |                       | Cavium|             |         |
 | Buffer         |                                      |                       |       |             |         |
 | Fdb            |                                      |                       |       |             |         |
 | Hash           |                                      |                       |       |             |         |
 | HostIntf       |                                      |                       |       |             |         |
 | Lag            |                                      |                       |       |             |         |
 | Mirror         |                                      |                       |       |             |         |
+| Multicast      |                                      |                       |       |             |         |
 | Neighbor       |                                      |                       |       |             |         |
 | Nexthop        |                                      |                       |       |             |         |
 | Nexthopgroup   |                                      |                       |       |             |         |
