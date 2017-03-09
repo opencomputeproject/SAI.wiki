@@ -169,4 +169,5 @@ Is sai_create_hostif() simply responsible of associating the *existing* network 
 
 The specification is not clear on what exactly happens when the packet is sent to a netdev, associated with a router interface. While for the port-based netdevs, the expectation is that the packet will be sent out of a corresponding port, it is not obvious what will happen in case of RIF-based netdev (or even what kinds of packets will be accepted for Tx in the fist place).
 
-
+#SAI errors (saistatus.h)
+## what is the difference between SAI_STATUS_ITEM_NOT_FOUND and SAI_STATUS_ADDR_NOT_FOUND. 
