@@ -1,0 +1,1 @@
+SAI Community Meeting Schedule and online bridge can be found on OCP calendar (http://www.opencompute.org/community/ocp-calendars)
