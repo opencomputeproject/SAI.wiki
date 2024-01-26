@@ -8,7 +8,7 @@ Disclaimer: Please do not submit any confidential information to the Project Com
 
 ==Documents==
 
-:- OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] or [mailto:archna@opencompute.org Archna Haylock] for a copy
+:- OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill]for a copy
 
 ===Sub-Project Lead===
 :- [mailto:xinxliu@microsoft.com Xin Liu] (Microsoft), [mailto:Rita.Hui@microsoft.com Rita Hui] (Microsoft)
