@@ -8,7 +8,7 @@ Disclaimer: Please do not submit any confidential information to the Project Com
 
 ==Documents==
 
-:- OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] for a copy
+:- OCP Presentation Template - please contact [mailto:michael@opencompute.org Michael Schill] or [mailto:archna@opencompute.org Archna Haylock] for a copy
 
 ===Sub-Project Lead===
 :- [mailto:xinxliu@microsoft.com Xin Liu] (Microsoft), [mailto:Rita.Hui@microsoft.com Rita Hui] (Microsoft)
@@ -42,11 +42,17 @@ You can also dial in using your phone by location:
 :- [https://opencompute-org.zoom.us/u/kdWFF3cizs Find your local number]
 
 ===Past Call Recordings===
-
+:- [https://www.youtube.com/watch?v=gZSs8xNtaPQ Mar 07, 2024]
+:- [https://www.youtube.com/watch?v=8MgH7_4e9l0 Feb 22, 2024]
+:- [https://www.youtube.com/watch?v=r8M4ZvOQPms Feb 15, 2024]
+:- [https://www.youtube.com/watch?v=CQnsImw3LLU Feb 08, 2024]
+:- [https://www.youtube.com/watch?v=M6QrcVNlDuQ Jan 25, 2024]
+:- [https://www.youtube.com/watch?v=-GV1YI3Bz6E Jan 11, 2024]
+:- [https://www.youtube.com/watch?v=uLGaTlMXf6w Dec 21, 2023]
 :- [https://www.youtube.com/watch?v=Id4HaE6sc2k December 14, 2023]
-:- [https://us02web.zoom.us/rec/play/yvt3TNq4sL5qgLBa6Rmo_QPl_Ng88QNmCNhKqpRR_qPz327umq_H7TtWnSQlsTjPmtwNy-9YhT0ESfvp.mtMd3itfMbCX44D-?autoplay=true&startTime=1701964792000 December 7, 2023]
-:- [https://us02web.zoom.us/rec/play/F8zvEzuQ2cfnUxconHPdNb_oAq8vHy7vfBEJ6gDZMCmCfyYx0BAl62hpUutqCbtYUynJqaJyCW_TeSxv.rdXP-MfM3sb-ogRv?autoplay=true&startTime=1701360009000 November 30, 2023]
-:- [https://us02web.zoom.us/rec/play/mhBZdQ9GWu5jrUnc3dgLbwOXQpMinQbuIW-4ggkxxTrNLRYR8DRoJqIhyCGI50jbe0vjxSvYHQFaLt0l.6lzJVO2L4BMKDfCg?autoplay=true&startTime=1700150375000 November 16, 2023]
+:- [https://www.youtube.com/watch?v=GPOt5_DJzUA Dec 07, 2023]
+:- [https://www.youtube.com/watch?v=z7Z-9AJ2Ex0 Nov 30, 2023]
+:- [https://www.youtube.com/watch?v=9KCyxmetTlw Nov 16, 2023]
 :- [https://www.youtube.com/watch?v=wvtn1gjoR6Q September 28, 2023]
 :- [https://www.youtube.com/watch?v=B1L-vEERgoI September 21, 2023]
 :- [https://www.youtube.com/watch?v=JYZ9Il2cvX4 September 7, 2023]
