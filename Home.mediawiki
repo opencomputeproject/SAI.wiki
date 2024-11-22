@@ -26,6 +26,9 @@ Disclaimer: Please do not submit any confidential information to the Project Com
 ==Meetings==
 
 ===Regular Calls===
+
+To request topics to be added to the agenda, please contact [mailto:tchadaga@microsoft.com Tejaswini Chadaga] (Microsoft)
+
 The SAI Project meets every Thursday from 8:00am - 9:00am Pacific Time
 :- [https://opencompute-org.zoom.us/j/88447446990?pwd=YUZLUVpSM3NMOVhaVkUxUW9WRjNXdz09 Call Link]
 
@@ -43,6 +46,13 @@ You can also dial in using your phone by location:
 
 ===Past Call Recordings===
 
+:- [https://www.youtube.com/watch?v=xvLv--dEBlY Nov 14, 2024]
+:- [https://www.youtube.com/watch?v=1JlbpcUN4ew Oct 31, 2024]
+:- [https://www.youtube.com/watch?v=DIRO8OrdvCE Oct 24, 2024]
+:- [https://www.youtube.com/watch?v=_BOP2Hge4jc Oct 10, 2024]
+:- [https://www.youtube.com/watch?v=Z4aLyOY1Www Oct 07, 2024]
+:- [https://www.youtube.com/watch?v=CMTRirzVWOs Oct 03, 2024]
+:- [https://www.youtube.com/watch?v=GpKLTewlroE Sep 26, 2024]
 :- [https://www.youtube.com/watch?v=QLtZxbjA7JI Sep 19, 2024]
 :- [https://www.youtube.com/watch?v=XHzLHP9cytg Sep 12, 2024]
 :- [https://www.youtube.com/watch?v=VaOWKF0U1RE Sep 05, 2024]
