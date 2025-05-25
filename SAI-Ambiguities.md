@@ -20,7 +20,7 @@ The original SAI specification lacks a number of important details, describing b
     -   Ethernet packets with MACDA==00:00:00:00:00:00 are not allowed
     -   Ethernet packets with MACSA == MACDA are not allowed
 
-- For processing beyond L2, SAI switch witch only accepts packets with EthernetII encapsulation. Ethernet packets with LLC/SNAP encapsulation (e.g IP packets with ProtocolID=0x0800) are not recognized as such and processed as regular L2 packets. This might be changed later.
+- For processing beyond L2, SAI switch which only accepts packets with EthernetII encapsulation. Ethernet packets with LLC/SNAP encapsulation (e.g IP packets with ProtocolID=0x0800) are not recognized as such and processed as regular L2 packets. This might be changed later.
 
 # Router Interfaces
 
